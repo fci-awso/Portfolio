@@ -1,0 +1,216 @@
+﻿@model ClsServiceVM
+
+@section Styles
+{
+
+}
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fa fa-gifts" aria-hidden="true"></i>
+                            Service List
+                        </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form method="post" enctype="multipart/form-data" role="form" asp-controller="Service" asp-action="Save">
+                            <div class="btn-popup pull-right" style="margin-bottom:30px">
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Service Title</label>
+                                            <input asp-for="Service.ServiceId" id="ServiceId" type="hidden">
+                                            <input asp-for="Service.ServiceTitle" id="ServiceTitle" class="form-control" placeholder="enter here ..." type="text" required="">
+                                            <span asp-validation-for="Service.ServiceTitle" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Service Description</label>
+                                            <textarea asp-for="Service.ServiceDescription" id="ServiceDescription" class="form-control" placeholder="enter here ..." rows="5" required=""></textarea>
+                                            <span asp-validation-for="Service.ServiceDescription" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"> Service Image</label>
+                                            <input class="form-control" name="ServiceImage" type="file" onchange="UploadServiceImage(event)" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                                            <input type="hidden" value="service.png" name="OldServiceImage" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="ServiceImageSrc" style="text-align:center;width:100%; float: left">
+                                            <img src="@string.Format("/Admin/dist/img/{0}","service.png")" name="Image" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" style="text-align:center">
+                                    <div class="col-sm-12">
+                                        <input type="submit" id="btnAdd" value="Add" class="btn myBtn" style="background-color: #00539C; color: white" />
+                                        <input type="button" onclick="setDefault()" id="btnDiscard" value="Discard" style="color: white" class="btn btn-secondary" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <div style="overflow: auto;">
+                            <table id="example1" class="table table-hover dataTable" role="grid" aria-describedby="example1_info" style="text-align:center;width:100%">
+                                <thead>
+                                    <tr>
+                                        <th style="display:none">ServiceId</th>
+                                        <th>Service Title</th>
+                                        <th style="display:none">Service Description</th>
+                                        <th style="display:none">ServiceImagePath</th>
+                                        <th style="display:none">ServiceImageName</th>
+                                        <th>Service Image</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ int x = 1;}
+                                    @foreach (var service in Model.ServiceList)
+                                    {
+                                        var tm = "#myModal" + x;
+                                        var mid = "myModal" + x;
+                                        x++;
+                                        <tr>
+                                            <td style="display:none">@service.ServiceId</td>
+                                            <td>@service.ServiceTitle</td>
+                                            <td style="display:none">@service.ServiceDescription</td>
+                                            @if (service.ServiceImage == "service.png" || service.ServiceImage == null)
+                                            {
+                                                <td style="display:none">@string.Format("/Admin/dist/img/{0}", "service.png")</td>
+                                            }
+                                            else
+                                            {
+                                                if (!System.IO.File.Exists(@"wwwroot\Uploads\Services\" + service.ServiceImage))
+                                                {
+                                                    <td style="display:none">@string.Format("/Admin/dist/img/{0}", "service.png")</td>
+                                                }
+                                                else
+                                                {
+                                                    <td style="display:none">@string.Format("/Uploads/Services/{0}", service.ServiceImage)</td>
+                                                }
+                                            }
+                                            <td style="display:none">@service.ServiceImage</td>
+                                            <td>
+                                                @if (service.ServiceImage != null)
+                                                {
+                                                    if (!System.IO.File.Exists(@"wwwroot\Uploads\Services\" + service.ServiceImage))
+                                                    {
+                                                        <img src="@string.Format("/Admin/dist/img/{0}","service.png")" draggable="false" width="75" height="75" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="@string.Format("/Uploads/Services/{0}",service.ServiceImage)" draggable="false" width="75" height="75" />
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <img src="@string.Format("/Admin/dist/img/{0}","service.png")" draggable="false" width="75" height="75" />
+                                                }
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-danger btn-sm" data-toggle="modal" data-target="@tm" style="color:white">
+                                                    Delete
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                                <div class="modal fade" id="@mid" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content" style="background-color:rgb(12,120,169);color:white">
+                                                            <div class="modal-header">
+                                                                @*<button type="button" class="close" data-dismiss="modal" aria-hidden="true"> &times; </button>*@
+                                                                <h4 class="modal-title" id="myModalLabel">Confirm message</h4>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Do you want to delete this statement?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <a class="btn bg-danger mr-1" asp-controller="Service" asp-action="Delete" asp-route-id="@service.ServiceId">Delete</a>
+                                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th style="display:none">ServiceId</th>
+                                        <th>Service Title</th>
+                                        <th style="display:none">Service Description</th>
+                                        <th style="display:none">ServiceImagePath</th>
+                                        <th style="display:none">ServiceImageName</th>
+                                        <th>Service Image</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts{
+    <script>
+        function UploadServiceImage(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                CourseMediaImgName = file.name;
+                CourseMediaImgBase64 = reader.result.slice(reader.result.indexOf('base64,') + 7);
+                $("#ServiceImageSrc").html(`<img class="thumbnail" src = "${reader.result}" name="Image" draggable="false" style = "width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />`)
+            };
+            reader.readAsDataURL(file);
+        }
+        $("#example1 tr").click(function () {
+            if ($(this).find("td").eq(1).html().toString() == "undefined") return;
+            document.getElementById('ServiceId').value = $(this).find("td").eq(0).html();
+            document.getElementById('ServiceTitle').value = $(this).find("td").eq(1).html();
+            document.getElementById('ServiceDescription').value = $(this).find("td").eq(2).html();
+            document.getElementsByName('Image')[0].src = $(this).find("td").eq(3).html();
+            document.getElementsByName('OldServiceImage')[0].value = $(this).find("td").eq(4).html();
+            window.scrollTo(0, 0);
+            document.getElementById("btnAdd").value = "Edit";
+        });
+        function setDefault() {
+            document.getElementById("ServiceId").value = "0";
+            document.getElementById("ServiceTitle").value = "";
+            document.getElementById("ServiceDescription").value = "";
+            document.getElementsByName('ServiceImage')[0].value = "";
+            document.getElementsByName('Image')[0].src = "/Admin/dist/img/service.png";
+            document.getElementsByName('OldServiceImage')[0].value = "service.png";
+            document.getElementById("btnAdd").value = "Add";
+        }
+        setDefault();
+    </script>
+}

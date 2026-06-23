@@ -1,0 +1,231 @@
+﻿@model ClsEducationVM
+
+@section Styles
+{
+
+}
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fa fa-university" aria-hidden="true"></i>
+                            Education List
+                        </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form method="post" enctype="multipart/form-data" role="form" asp-controller="Education" asp-action="Save">
+                            <div class="btn-popup pull-right" style="margin-bottom:30px">
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Education Title</label>
+                                            <input asp-for="Education.EducationId" id="EducationId" type="hidden">
+                                            <input asp-for="Education.EducationTitle" id="EducationTitle" class="form-control" placeholder="enter here ..." type="text" required="">
+                                            <span asp-validation-for="Education.EducationTitle" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Education Start-Date</label>
+                                            <input asp-for="Education.EducationStartDate" id="EducationStartDate" class="form-control" type="date" required="" />
+                                            <span asp-validation-for="Education.EducationStartDate" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">Education End-Date</label>
+                                            <input asp-for="Education.EducationEndDate" id="EducationEndDate" class="form-control" type="date" />
+                                            <span asp-validation-for="Education.EducationEndDate" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <div class="text-center">
+                                                <label class="col-form-label pt-0" style="text-align:center">Education Present</label>
+                                            </div>
+                                            <input asp-for="Education.EducationPresent" id="EducationPresent" class="form-control" type="checkbox" />
+                                            <span asp-validation-for="Education.EducationPresent" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">Education Description</label>
+                                            <textarea asp-for="Education.EducationDescription" id="EducationDescription" rows="5" class="form-control" placeholder="enter here ..."></textarea>
+                                            <span asp-validation-for="Education.EducationDescription" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">Education Details</label>
+                                            <textarea asp-for="Education.EducationDetails" id="EducationDetails" rows="5" class="form-control" placeholder="enter here ..."></textarea>
+                                            <span asp-validation-for="Education.EducationDetails" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" style="text-align:center">
+                                    <div class="col-sm-12">
+                                        <input type="submit" id="btnAdd" value="Add" class="btn myBtn" style="background-color: #00539C; color: white" />
+                                        <input type="button" onclick="setDefault()" id="btnDiscard" value="Discard" style="color: white" class="btn btn-secondary" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <div style="overflow: auto;">
+                            <table id="example1" class="table table-hover dataTable" role="grid" aria-describedby="example1_info" style="text-align:center;width:100%">
+                                <thead>
+                                    <tr>
+                                        <th style="display:none">EducationId</th>
+                                        <th>Education Title</th>
+                                        <th>Start-Date</th>
+                                        <th>End-Date</th>
+                                        <th style="display:none">Education Present</th>
+                                        <th style="display:none">Education Description</th>
+                                        <th style="display:none">Education Details</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ int x = 1;}
+                                    @foreach (var Education in Model.EducationList)
+                                    {
+                                        var tm = "#myModal" + x;
+                                        var mid = "myModal" + x;
+                                        x++;
+                                        <tr>
+                                            <td style="display:none">@Education.EducationId</td>
+                                            <td>@Education.EducationTitle</td>
+                                            <td>@Education.EducationStartDate.ToString("dd/MM/yyyy")</td>
+                                            @if (Education.EducationPresent)
+                                            {
+                                                <td>Present</td>
+                                            }
+                                            else if (Education.EducationEndDate == null)
+                                            {
+                                                <td></td>
+                                            }
+                                            else
+                                            {
+                                                <td>@Convert.ToDateTime(Education.EducationEndDate).ToString("dd/MM/yyyy")</td>
+                                            }
+                                            <td style="display:none">@Education.EducationPresent</td>
+                                            <td style="display:none">@Education.EducationDescription</td>
+                                            <td style="display:none">@Education.EducationDetails</td>
+                                            <td>
+                                                <a class="btn btn-danger btn-sm" data-toggle="modal" data-target="@tm" style="color:white">
+                                                    Delete
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                                <div class="modal fade" id="@mid" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content" style="background-color:rgb(12,120,169);color:white">
+                                                            <div class="modal-header">
+                                                                @*<button type="button" class="close" data-dismiss="modal" aria-hidden="true"> &times; </button>*@
+                                                                <h4 class="modal-title" id="myModalLabel">Confirm message</h4>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Do you want to delete this statement?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <a class="btn bg-danger mr-1" asp-controller="Education" asp-action="Delete" asp-route-id="@Education.EducationId">Delete</a>
+                                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th style="display:none">EducationId</th>
+                                        <th>Education Title</th>
+                                        <th>Start-Date</th>
+                                        <th>End-Date</th>
+                                        <th style="display:none">Education Present</th>
+                                        <th style="display:none">Education Description</th>
+                                        <th style="display:none">Education Details</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts{
+    <script>
+        $("#example1 tr").click(function () {
+            if ($(this).find("td").eq(1).html().toString() == "undefined") return;
+            document.getElementById('EducationId').value = $(this).find("td").eq(0).html();
+            document.getElementById('EducationTitle').value = $(this).find("td").eq(1).html();
+
+            var startDate = $(this).find("td").eq(2).html();
+            document.getElementById('EducationStartDate').value = convertDateFormat(startDate);
+
+            var endDate = $(this).find("td").eq(3).html();
+            document.getElementById('EducationEndDate').value = convertDateFormat(endDate);
+
+            document.getElementById('EducationPresent').checked = ($(this).find("td").eq(4).html().toLowerCase() === 'true');
+            document.getElementById('EducationDescription').value = $(this).find("td").eq(5).html();
+            document.getElementById('EducationDetails').value = $(this).find("td").eq(6).html();
+
+            window.scrollTo(0, 0);
+            document.getElementById("btnAdd").value = "Edit";
+        });
+        function setDefault() {
+            document.getElementById("EducationId").value = "0";
+            document.getElementById("EducationTitle").value = "";
+            document.getElementById("EducationStartDate").value = "";
+            document.getElementById("EducationEndDate").value = "";
+            document.getElementById("EducationPresent").checked = false;
+            document.getElementById("EducationDescription").value = "";
+            document.getElementById("EducationDetails").value = "";
+            document.getElementById("btnAdd").value = "Add";
+        }
+        function convertDateFormat(dateString) {
+            var parts = dateString.split(" ");
+            var datePart = parts[0];
+            var timePart = parts[1];
+
+            var dateParts = datePart.split("/");
+            var day = dateParts[0];
+            var month = dateParts[1];
+            var year = dateParts[2];
+
+            var formattedDate = year + "-" + month + "-" + day;
+
+            return formattedDate;
+        }
+        setDefault();
+    </script>
+}

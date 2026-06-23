@@ -1,0 +1,441 @@
+﻿@inject ISettingService setting
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>@setting.GetAll().WebsiteName | Dashboard</title>
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/Admin/plugins/fontawesome-free/css/all.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    @if (!System.IO.File.Exists(@"wwwroot\Uploads\Settings\" + setting.GetAll().Logo))
+    {
+        <link rel="icon" type="image/x-icon" href="@string.Format("/Admin/dist/img/{0}","logo.png")">
+    }
+    else
+    {
+        <link rel="icon" type="image/x-icon" href="@string.Format("/Uploads/Settings/{0}",setting.GetAll().Logo)">
+    }
+    <!-- Tempusdominus Bbootstrap 4 -->
+    <link rel="stylesheet" href="~/Admin/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <!-- iCheck -->
+    <link rel="stylesheet" href="~/Admin/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- JQVMap -->
+    <link rel="stylesheet" href="~/Admin/plugins/jqvmap/jqvmap.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/Admin/dist/css/adminlte.min.css">
+    <!-- overlayScrollbars -->
+    <link rel="stylesheet" href="~/Admin/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+    <!-- Daterange picker -->
+    <link rel="stylesheet" href="~/Admin/plugins/daterangepicker/daterangepicker.css">
+    <!-- summernote -->
+    <link rel="stylesheet" href="~/Admin/plugins/summernote/summernote-bs4.css">
+    <!-- Google Font: Source Sans Pro -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="~/Admin/plugins/datatables-bs4/css/dataTables.bootstrap4.css">
+    <!-- Toastr -->
+    <link rel="stylesheet" href="~/Admin/dist/css/toastr.css">
+    <!-- iCheck for checkboxes and radio inputs -->
+    <link rel="stylesheet" href="~/Admin/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- Select2 -->
+    <link rel="stylesheet" href="~/Admin/plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="~/Admin/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+    <!-- Bootstrap4 Duallistbox -->
+    <link rel="stylesheet" href="~/Admin/plugins/bootstrap4-duallistbox/bootstrap-duallistbox.min.css">
+
+    <script src="~/Admin/dist/js/select2.min.js"></script>
+    <script src="~/Admin/dist/js/jquery-3.2.1.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $(".statesSelect").select2();
+        });
+    </script>
+
+    <style>
+        .card-header {
+            background-color: #00539C;
+            color: white
+        }
+
+        .card {
+            background-color: snow
+        }
+
+        .card-tools button {
+            color: white
+        }
+
+        #example1 thead th, #Myexample1 thead th, #example1 tfoot th, #Myexample1 tfoot th {
+            background-color: #002147;
+            color: white
+        }
+
+        #example1 tbody tr, #Myexample1 tbody tr {
+            background-color: skyblue;
+            color: black
+        }
+
+        #example1 tbody tr:hover, #Myexample1 tbody tr:hover {
+            background-color: lightblue;
+            color: black
+        }
+
+        input[type="text"], input[type="number"], input[type="email"], textarea, .form-control, .custom-select {
+            width: 100%;
+            border: 1px solid navy;
+            border-radius: 10px;
+            background-color: snow;
+            transition: 0.3s all ease-in-out;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, input[type="email"]:focus, textarea:focus, .form-control:focus, .custom-select:focus {
+            width: 100%;
+            border: 2px solid red;
+        }
+    </style>
+
+    <style>
+        * {
+            user-select: none
+        }
+
+        a {
+            -webkit-user-drag: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+
+
+    @RenderSection("Styles", required: false)
+
+</head>
+<body class="hold-transition sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
+    <div class="wrapper">
+
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light" style="background-color: #00539C; color: white">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" href="#" style="color:white"><i class="fas fa-bars"></i></a>
+                </li>
+            </ul>
+            <span style="font-weight: bold; width: 100%; text-align: center; font-family: Arial;font-size:25px;">@setting.GetAll().WebsiteName - Dashboard</span>
+        </nav>
+
+
+        <aside class="main-sidebar sidebar-dark-primary elevation-4" style="display:block">
+
+            <!-- Brand Logo -->
+            <a href="#" class="brand-link">
+
+                @if (!System.IO.File.Exists(@"wwwroot\Uploads\Settings\" + setting.GetAll().PersonalImage))
+                {
+                    <img src="@string.Format("/Admin/dist/img/{0}","person.png")" draggable="false" @*class="brand-image img-circle elevation-3"*@ style="width:50px;height:50px;border-radius:25px" />
+                }
+                else
+                {
+                    <img src="@string.Format("/Uploads/Settings/{0}",setting.GetAll().PersonalImage)" draggable="false" @*class="brand-image img-circle elevation-3"*@ style="width:50px;height:50px;border-radius:25px" />
+                }
+                <span style="font-family:Arial;font-size:20px;font-weight:bold;color:white;text-align:center">@setting.GetAll().ShortName</span>
+            </a>
+
+            <br />
+            <br />
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+
+                        @*<li class="nav-item">
+                            <a asp-controller="Home" asp-action="Index" class="nav-link active" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Home/Index")||Context.Request.Path=="/Admin" ? "#00539C" : "")">
+                                <i class="fa fa-home" aria-hidden="true"></i>
+                                <p>
+                                    Home
+                                </p>
+                            </a>
+                        </li>*@
+
+                        <li class="nav-item">
+                            <a asp-controller="Dashboard" asp-action="Index" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Dashboard/Index")||Context.Request.Path.StartsWithSegments("/Admin/Dashboard")? "#00539C" : "")">
+                                <i class="fa fa-location-arrow" aria-hidden="true"></i>
+                                <p>
+                                    Dashboard
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Education" asp-action="Education" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Education/Education")? "#00539C" : "")">
+                                <i class="fa fa-university" aria-hidden="true"></i>
+                                <p>
+                                    Education List
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Experience" asp-action="Experience" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Experience/Experience")? "#00539C" : "")">
+                                <i class="fa fa-lightbulb" aria-hidden="true"></i>
+                                <p>
+                                    Experience List
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Service" asp-action="Service" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Service/Service")? "#00539C" : "")">
+                                <i class="fa fa-gifts" aria-hidden="true"></i>
+                                <p>
+                                    Service List
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Field" asp-action="Field" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Field/Field")? "#00539C" : "")">
+                                <i class="fa fa-cubes" aria-hidden="true"></i>
+                                <p>
+                                    Field List
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Project" asp-action="Project" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Project/Project")||Context.Request.Path.StartsWithSegments("/Admin/Project/ProjectImages")? "#00539C" : "")">
+                                <i class="fa fa-list" aria-hidden="true"></i>
+                                <p>
+                                    Project List
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Skill" asp-action="Skill" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Skill/Skill")? "#00539C" : "")">
+                                <i class="fa fa-code" aria-hidden="true"></i>
+                                <p>
+                                    Skills
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="About" asp-action="About" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/About/About")? "#00539C" : "")">
+                                <i class="fa fa-id-card" aria-hidden="true"></i>
+                                <p>
+                                    About
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Contact" asp-action="Contact" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Contact/Contact")? "#00539C" : "")">
+                                <i class="fa fa-phone" aria-hidden="true"></i>
+                                <p>
+                                    Contact
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Setting" asp-action="Setting" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Setting/Setting")? "#00539C" : "")">
+                                <i class="fa fa-cog" aria-hidden="true"></i>
+                                <p>
+                                    Settings
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Setting" asp-action="ChangePassword" class="nav-link" style="background-color: @(Context.Request.Path.StartsWithSegments("/Admin/Setting/ChangePassword")? "#00539C" : "")">
+                                <i class="fa fa-key" aria-hidden="true"></i>
+                                <p>
+                                    ChangePassword
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="Users" asp-action="LogOut" class="nav-link">
+                                <i class="fa fa-sign-out-alt" aria-hidden="true"></i>
+                                <p>
+                                    Log Out
+                                </p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+
+        </aside>
+
+
+        <div class="content-wrapper" style="background-color:whitesmoke">
+
+            <div class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            @*<h1 class="m-0 text-dark">Dashboard</h1>*@
+                        </div>
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-right">
+                                @*<li class="breadcrumb-item"><a href="#">Home</a></li>
+                                <li class="breadcrumb-item active">Dashboard v1</li>*@
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @RenderBody()
+
+        </div>
+
+
+        <footer class="main-footer" style="background-color: whitesmoke; color: black ">
+            <strong>Copyright &copy; @DateTime.Now.Year-@DateTime.Now.AddYears(1).Year <a href="#" style="color: #00539C">@setting.GetAll().WebsiteName</a>.</strong>
+            All rights reserved.
+            <div class="float-right d-none d-sm-inline-block">
+                @*<b>Version</b> 1*@
+            </div>
+        </footer>
+
+
+        <aside class="control-sidebar control-sidebar-dark">
+        </aside>
+
+    </div>
+    <!-- jQuery -->
+    <script src="~/Admin/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap -->
+    <script src="~/Admin/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- overlayScrollbars -->
+    <script src="~/Admin/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+    <!-- AdminLTE App -->
+    <script src="~/Admin/dist/js/adminlte.js"></script>
+
+    <!-- OPTIONAL SCRIPTS -->
+    <script src="~/Admin/dist/js/demo.js"></script>
+
+    <!-- PAGE ~/Admin/plugins -->
+    <!-- jQuery Mapael -->
+    <script src="~/Admin/plugins/jquery-mousewheel/jquery.mousewheel.js"></script>
+    <script src="~/Admin/plugins/raphael/raphael.min.js"></script>
+    <script src="~/Admin/plugins/jquery-mapael/jquery.mapael.min.js"></script>
+    <script src="~/Admin/plugins/jquery-mapael/maps/world_countries.min.js"></script>
+    <!-- ChartJS -->
+    <script src="~/Admin/plugins/chart.js/Chart.min.js"></script>
+
+    <!-- PAGE SCRIPTS -->
+    <script src="~/Admin/dist/js/pages/dashboard2.js"></script>
+
+    <!-- jQuery -->
+    <script src="~/Admin/plugins/jquery/jquery.min.js"></script>
+    <!-- DataTables -->
+    <script src="~/Admin/plugins/datatables/jquery.dataTables.js"></script>
+    <script src="~/Admin/plugins/datatables-bs4/js/dataTables.bootstrap4.js"></script>
+    <!-- Toastr -->
+    <script src="~/Admin/dist/js/toastr.js"></script>
+    <!-- Select2 -->
+    <script src="~/Admin/plugins/select2/js/select2.full.min.js"></script>
+    <!-- Bootstrap4 Duallistbox -->
+    <script src="~/Admin/plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js"></script>
+    <!-- Validation -->
+    <script src="~/Admin/dist/js/jquery.validate.min.js"></script>
+    <script src="~/Admin/dist/js/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(function () {
+            $("#example1").DataTable();
+            $('#example2').DataTable({
+                "paging": true,
+                "lengthChange": false,
+                "searching": false,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+            });
+        });
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode == 46 || charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+
+            return true;
+        }
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            if ('@TempData["message"]' == ""){
+
+            }
+            else if ('@TempData["message"]' == "Added") {
+                toastr.success('Added successfully');
+            }
+            else if ('@TempData["message"]' == "UnAdded") {
+                toastr.warning('Cannot be added');
+            }
+            else if ('@TempData["message"]' == "Edited") {
+                toastr.success('Updated successfully');
+            }
+            else if ('@TempData["message"]' == "UnEdited") {
+                toastr.warning('Cannot be updated');
+            }
+            else if ('@TempData["message"]' == "Blocked") {
+                toastr.success('Blocked successfully');
+            }
+            else if ('@TempData["message"]' == "UnBlocked") {
+                toastr.warning('Cannot be blocked');
+            }
+            else if ('@TempData["message"]' == "Deleted") {
+                toastr.success('Deleted successfully');
+            }
+            else if ('@TempData["message"]' == "UnDeleted") {
+                toastr.warning('Cannot be deleted');
+            }
+            else if ('@TempData["message"]' == "Restored") {
+                toastr.success('Restored successfully');
+            }
+            else if ('@TempData["message"]' == "UnRestored") {
+                toastr.warning('Cannot be restored');
+            }
+            else if ('@TempData["message"]' == "Formated") {
+                toastr.success('Formated successfully');
+            }
+            else if ('@TempData["message"]' == "Backup") {
+                toastr.success('Backup up successfully');
+            }
+            else if ('@TempData["message"]' == "Restore") {
+                toastr.success('Restored successfully');
+            }
+            else if ('@TempData["message"]' == "ActionDone") {
+                toastr.success('operation accomplished successfully');
+            }
+            else if ('@TempData["message"]' == "NoAction") {
+                toastr.error('The operation failed');
+            }
+            else if ('@TempData["message"]' == "Error") {
+                toastr.error('@TempData["error"]');
+            }
+            else {
+                toastr.error('error!');
+            }
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

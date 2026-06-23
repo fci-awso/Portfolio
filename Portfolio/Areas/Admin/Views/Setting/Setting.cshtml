@@ -1,0 +1,242 @@
+﻿@model Tbsetting
+
+@section Styles
+{
+
+}
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            Setting
+                        </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form method="post" enctype="multipart/form-data" role="form" asp-controller="Setting" asp-action="Save">
+                            <div class="btn-popup pull-right" style="margin-bottom:30px">
+
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Full Name</label>
+                                            <input asp-for="Id" type="hidden">
+                                            <input asp-for="FullName" class="form-control" placeholder="enter here ..." required="" />
+                                            <span asp-validation-for="FullName" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Short Name</label>
+                                            <input asp-for="ShortName" class="form-control" placeholder="enter here ..." required="" />
+                                            <span asp-validation-for="ShortName" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Website Name</label>
+                                            <input asp-for="WebsiteName" class="form-control" placeholder="enter here ..." required="" />
+                                            <span asp-validation-for="WebsiteName" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Photo</label>
+                                            <input class="form-control" name="PersonalImage" type="file" onchange="UploadPersonalImage(event)" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                                            @if (Model != null)
+                                            {
+                                                <input type="hidden" value="@Model.PersonalImage" name="OldPersonalImage" />
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="PersonalImageSrc" style="text-align:center;width:100%; float: left">
+                                            @if (Model != null)
+                                            {
+                                                @if (Model.PersonalImage != null)
+                                                {
+                                                    if (!System.IO.File.Exists(@"wwwroot\Uploads\Settings\" + Model.PersonalImage))
+                                                    {
+                                                        <img src="@string.Format("/Admin/dist/img/{0}","person.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="@string.Format("/Uploads/Settings/{0}",Model.PersonalImage)" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <img src="@string.Format("/Admin/dist/img/{0}","person.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <img src="@string.Format("/Admin/dist/img/{0}","person.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Bachground Image</label>
+                                            <input class="form-control" name="BackgroundImage" type="file" onchange="UploadBackgroundImage(event)" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                                            @if (Model != null)
+                                            {
+                                                <input type="hidden" value="@Model.BackgroundImage" name="OldBackgroundImage" />
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="BackgroundImageSrc" style="text-align: center; width: 100%; float: left">
+                                            @if (Model != null)
+                                            {
+                                                @if (Model.BackgroundImage != null)
+                                                {
+                                                    if (!System.IO.File.Exists(@"wwwroot\Uploads\Settings\" + Model.BackgroundImage))
+                                                    {
+                                                        <img src="@string.Format("/Admin/dist/img/{0}","background.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="@string.Format("/Uploads/Settings/{0}",Model.BackgroundImage)" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <img src="@string.Format("/Admin/dist/img/{0}","background.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <img src="@string.Format("/Admin/dist/img/{0}","background.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Logo</label>
+                                            <input class="form-control" name="Logo" type="file" onchange="UploadLogo(event)" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                                            @if (Model != null)
+                                            {
+                                                <input type="hidden" value="@Model.Logo" name="OldLogo" />
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="LogoSrc" style="text-align: center; width: 100%; float: left">
+                                            @if (Model != null)
+                                            {
+                                                @if (Model.Logo != null)
+                                                {
+                                                    if (!System.IO.File.Exists(@"wwwroot\Uploads\Settings\" + Model.Logo))
+                                                    {
+                                                        <img src="@string.Format("/Admin/dist/img/{0}","logo.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="@string.Format("/Uploads/Settings/{0}",Model.Logo)" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <img src="@string.Format("/Admin/dist/img/{0}","logo.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <img src="@string.Format("/Admin/dist/img/{0}","logo.png")" draggable="false" width="150" height="150" style="width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0" style="display:block">Your Cv</label>
+                                            <input name="File" class="form-control" type="file" accept=".pdf,.doc,.docx,.rtf">
+                                            @if (Model != null)
+                                            {
+                                                if (System.IO.File.Exists(@"wwwroot\Uploads\Settings\" + Model.Cv))
+                                                {
+                                                    <a href="@string.Format("/Uploads/Settings/{0}",Model.Cv)" target="_blank" style="color: #00539C">@Model.Cv</a>
+                                                }
+                                                <input type="hidden" value="@Model.Cv" name="OldFile" />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" style="text-align:center">
+                                    <div class="col-sm-12">
+                                        <input type="submit" id="btnAdd" value="Edit" class="btn myBtn" style="background-color: #00539C; color: white" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts
+{
+    <script>
+        function UploadPersonalImage(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                CourseMediaImgName = file.name;
+                CourseMediaImgBase64 = reader.result.slice(reader.result.indexOf('base64,') + 7);
+                $("#PersonalImageSrc").html(`<img class="thumbnail" src = "${reader.result}"  style = "width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />`)
+            };
+            reader.readAsDataURL(file);
+        }
+        function UploadBackgroundImage(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                CourseMediaImgName = file.name;
+                CourseMediaImgBase64 = reader.result.slice(reader.result.indexOf('base64,') + 7);
+                $("#BackgroundImageSrc").html(`<img class="thumbnail" src = "${reader.result}"  style = "width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />`)
+            };
+            reader.readAsDataURL(file);
+        }
+        function UploadLogo(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                CourseMediaImgName = file.name;
+                CourseMediaImgBase64 = reader.result.slice(reader.result.indexOf('base64,') + 7);
+                $("#LogoSrc").html(`<img class="thumbnail" src = "${reader.result}"  style = "width: 150px;height: 150px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />`)
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+}

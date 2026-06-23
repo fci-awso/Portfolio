@@ -1,0 +1,164 @@
+﻿@model Tbcontact
+
+@section Styles
+{
+
+}
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fa fa-phone" aria-hidden="true"></i>
+                            Contact
+                        </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form method="post" enctype="multipart/form-data" role="form" asp-controller="Contact" asp-action="Save">
+                            <div class="btn-popup pull-right" style="margin-bottom:30px">
+
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fa fa-phone" style="color: #228B22"></i>
+                                                <span>*</span>
+                                                Phone
+                                            </label>
+                                            <input asp-for="Id" type="hidden">
+                                            <input asp-for="Phone" class="form-control" placeholder="enter here ..." type="text" required="">
+                                            <span asp-validation-for="Phone" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fa fa-envelope" style="color: #4169E1"></i>
+                                                <span>*</span>
+                                                Email
+                                            </label>
+                                            <input asp-for="Email" class="form-control" placeholder="enter here ..." type="email" required="">
+                                            <span asp-validation-for="Email" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fa fa-map-marker" style="color: #FF0000"></i>
+                                                <span>*</span>
+                                                Address
+                                            </label>
+                                            <input asp-for="Address" class="form-control" placeholder="enter here ..." type="text" required="">
+                                            <span asp-validation-for="Address" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fab fa-facebook" style="color: #1877F2"></i>
+                                                Facebook
+                                            </label>
+                                            <input asp-for="Facebook" class="form-control" placeholder="enter here ..." type="url">
+                                            <span asp-validation-for="Facebook" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fab fa-twitter" style="color: #1DA1F2"></i>
+                                                Twitter
+                                            </label>
+                                            <input asp-for="Twitter" class="form-control" placeholder="enter here ..." type="url">
+                                            <span asp-validation-for="Twitter" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fab fa-instagram" style="color: #C32AA3"></i>
+                                                Instagram
+                                            </label>
+                                            <input asp-for="Instagram" class="form-control" placeholder="enter here ..." type="url">
+                                            <span asp-validation-for="Instagram" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fab fa-linkedin" style="color: #0077B5"></i>
+                                                Linkedin
+                                            </label>
+                                            <input asp-for="Linkedin" class="form-control" placeholder="enter here ..." type="url">
+                                            <span asp-validation-for="Linkedin" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fab fa-google-plus-g" style="color: #EA4335"></i>
+                                                Gmail
+                                            </label>
+                                            <input asp-for="Gmail" class="form-control" placeholder="enter here ..." type="email">
+                                            <span asp-validation-for="Gmail" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fab fa-youtube" style="color: #FF0000"></i>
+                                                YouTube
+                                            </label>
+                                            <input asp-for="YouTube" class="form-control" placeholder="enter here ..." type="url">
+                                            <span asp-validation-for="YouTube" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">
+                                                <i class="fab fa-skype" style="color: #00AFF0"></i>
+                                                Skype
+                                            </label>
+                                            <input asp-for="Skype" class="form-control" placeholder="enter here ..." type="url">
+                                            <span asp-validation-for="Skype" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" style="text-align:center">
+                                    <div class="col-sm-12">
+                                        <input type="submit" id="btnAdd" value="Edit" class="btn myBtn" style="background-color: #00539C; color: white" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts{
+
+}

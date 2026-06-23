@@ -1,0 +1,163 @@
+﻿@model ClsUserModel
+@inject ISettingService setting
+
+@{
+    Layout = "";
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>@setting.GetAll().WebsiteName | Login</title>
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/Admin/plugins/fontawesome-free/css/all.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    @if (!System.IO.File.Exists(@"wwwroot\Uploads\Settings\" + setting.GetAll().Logo))
+    {
+        <link rel="icon" type="image/x-icon" href="@string.Format("/Admin/dist/img/{0}","logo.png")">
+    }
+    else
+    {
+        <link rel="icon" type="image/x-icon" href="@string.Format("/Uploads/Settings/{0}",setting.GetAll().Logo)">
+    }
+    <!-- icheck bootstrap -->
+    <link rel="stylesheet" href="~/Admin/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/Admin/dist/css/adminlte.min.css">
+    <!-- Google Font: Source Sans Pro -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <!-- Toastr -->
+    <link rel="stylesheet" href="~/Admin/dist/css/toastr.css">
+
+    <style>
+        * {
+            user-select: none
+        }
+
+        a {
+            -webkit-user-drag: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+
+</head>
+<body class="hold-transition login-page" style="background: linear-gradient(to bottom, #00539C, #ffffff)">
+    <div class="login-box">
+
+        <div class="login-logo">
+            <span style="color: white; font-family: Arial"><b>Login Page</b></span><br />
+            <span style="color:white;font-size:20px"><b>@setting.GetAll().WebsiteName - Dashboard</b></span><br />
+
+            @if (!System.IO.File.Exists(@"wwwroot\Uploads\Settings\" + setting.GetAll().PersonalImage))
+            {
+                <img src="@string.Format("/Admin/dist/img/{0}","person.png")" draggable="false" style="width:100px;height:100px;border-radius:50px" />
+            }
+            else
+            {
+                <img src="@string.Format("/Uploads/Settings/{0}",setting.GetAll().PersonalImage)" draggable="false" style="width:100px;height:100px;border-radius:50px" />
+            }
+        </div>
+
+        <div class="card" style="border-radius: 25px">
+            <div class="card-body login-card-body" style="border-radius: 25px">
+                <p class="login-box-msg" style="font-weight:bold;font-family:Arial">Admin Panel - Dashboard</p>
+
+                <form method="post" role="form" asp-controller="Users" asp-action="Login">
+                    <input asp-for="ReturnUrl" type="hidden" />
+                    <div class="input-group mb-3">
+                        <input asp-for="UserName" id="username" class="form-control" placeholder="username" required="">
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-user"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group mb-3">
+                        <input asp-for="Password" id="password" type="password" class="form-control" placeholder="password" required="">
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="text-align:center">
+                        <button type="submit" class="btn btn-block btn-flat" style="width: 100px; background-color: #00539C; color: white; border-radius: 10px">Login</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    
+    </div>
+
+    <!-- Toastr -->
+    <script src="~/Admin/dist/js/toastr.js"></script>
+    <!-- jQuery -->
+    <script src="~/Admin/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/Admin/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            if ('@TempData["message"]' == ""){
+
+            }
+            else if ('@TempData["message"]' == "Added") {
+                toastr.success('تمت الإضافة بنجاح');
+            }
+            else if ('@TempData["message"]' == "UnAdded") {
+                toastr.warning('لا يمكن إضافة هذا البيان');
+            }
+            else if ('@TempData["message"]' == "Edited") {
+                toastr.success('تم التعديل بنجاح');
+            }
+            else if ('@TempData["message"]' == "UnEdited") {
+                toastr.warning('لا يمكن تعديل هذا البيان');
+            }
+            else if ('@TempData["message"]' == "Blocked") {
+                toastr.success('تم الحظر بنجاح');
+            }
+            else if ('@TempData["message"]' == "UnBlocked") {
+                toastr.warning('لا يمكن حظر هذا البيان');
+            }
+            else if ('@TempData["message"]' == "Deleted") {
+                toastr.success('تم الحذف بنجاح');
+            }
+            else if ('@TempData["message"]' == "UnDeleted") {
+                toastr.warning('لا يمكن حذف هذا البيان');
+            }
+            else if ('@TempData["message"]' == "Restored") {
+                toastr.success('تمت إستعادة البيان بنجاح');
+            }
+            else if ('@TempData["message"]' == "UnRestored") {
+                toastr.warning('لا يمكن إستعادة هذا البيان');
+            }
+            else if ('@TempData["message"]' == "Formated") {
+                toastr.success('تمت العملية بنجاح');
+            }
+            else if ('@TempData["message"]' == "Backup") {
+                toastr.success('تمت أخذ النسخة الإحتياطية بنجاح');
+            }
+            else if ('@TempData["message"]' == "Restore") {
+                toastr.success('تمت إستعادة البيانات بنجاح');
+            }
+            else if ('@TempData["message"]' == "Error") {
+                toastr.error('@TempData["error"]');
+            }
+            else {
+                toastr.error('خطأ');
+            }
+        });
+    </script>
+
+</body>
+</html>

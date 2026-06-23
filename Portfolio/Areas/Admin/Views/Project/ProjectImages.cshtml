@@ -1,0 +1,164 @@
+﻿@model ClsProjectImagesVM
+
+@section Styles
+{
+
+}
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fa fa-images" aria-hidden="true"></i>
+                            Project Images
+                        </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form method="post" enctype="multipart/form-data" role="form" asp-controller="Project" asp-action="SaveImages">
+                            <div class="btn-popup pull-right" style="margin-bottom:30px">
+
+                                @if (Model.Project != null)
+                                {
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <h1 style="text-align:center;font-weight:bold">@Model.Project.ProjectTitle</h1>
+                                                <input type="hidden" name="ProjectId" value="@Model.Project.ProjectId">
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Images</label>
+                                            <input class="form-control" name="ProjectImages" type="file" accept=".jpg,.jpeg,.png,.gif,.bmp" multiple required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" style="text-align:center">
+                                    <div class="col-sm-12">
+                                        <input type="submit" id="btnAdd" value="Add" class="btn myBtn" style="background-color: #00539C; color: white" />
+                                        <input type="button" onclick="setDefault()" id="btnDiscard" value="Discard" style="color: white" class="btn btn-secondary" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <div style="overflow: auto;">
+                            <table id="example1" class="table table-hover dataTable" role="grid" aria-describedby="example1_info" style="text-align:center;width:100%">
+                                <thead>
+                                    <tr>
+                                        <th style="display:none">ProjectId</th>
+                                        <th style="display:none">ImagePath</th>
+                                        <th style="display:none">ImageName</th>
+                                        <th>Image</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ int x = 1;}
+                                    @foreach (var project in Model.ProjectImages)
+                                    {
+                                        var tm = "#myModal" + x;
+                                        var mid = "myModal" + x;
+                                        x++;
+                                        <tr>
+                                            <td style="display:none">@project.ProjectId</td>
+                                            @if (project.ProjectImage == "project.png" || project.ProjectImage == null)
+                                            {
+                                                <td style="display:none">@string.Format("/Admin/dist/img/{0}", "project.png")</td>
+                                            }
+                                            else
+                                            {
+                                                if (!System.IO.File.Exists(@"wwwroot\Uploads\Projects\" + project.ProjectImage))
+                                                {
+                                                    <td style="display:none">@string.Format("/Admin/dist/img/{0}", "project.png")</td>
+                                                }
+                                                else
+                                                {
+                                                    <td style="display:none">@string.Format("/Uploads/Projects/{0}", project.ProjectImage)</td>
+                                                }
+                                            }
+                                            <td style="display:none">@project.ProjectImage</td>
+                                            <td>
+                                                @if (project.ProjectImage != null)
+                                                {
+                                                    if (!System.IO.File.Exists(@"wwwroot\Uploads\Projects\" + project.ProjectImage))
+                                                    {
+                                                        <img src="@string.Format("/Admin/dist/img/{0}","project.png")" draggable="false" width="75" height="75" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="@string.Format("/Uploads/Projects/{0}",project.ProjectImage)" draggable="false" width="75" height="75" />
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <img src="@string.Format("/Admin/dist/img/{0}","project.png")" draggable="false" width="75" height="75" />
+                                                }
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-danger btn-sm" data-toggle="modal" data-target="@tm" style="color:white">
+                                                    Delete
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                                <div class="modal fade" id="@mid" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content" style="background-color:rgb(12,120,169);color:white">
+                                                            <div class="modal-header">
+                                                                @*<button type="button" class="close" data-dismiss="modal" aria-hidden="true"> &times; </button>*@
+                                                                <h4 class="modal-title" id="myModalLabel">Confirm message</h4>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Do you want to delete this statement?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <a class="btn bg-danger mr-1" asp-controller="Project" asp-action="DeleteImage" asp-route-projectId="@project.ProjectId" asp-route-imageName="@project.ProjectImage">Delete</a>
+                                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th style="display:none">ProjectId</th>
+                                        <th style="display:none">ImagePath</th>
+                                        <th style="display:none">ImageName</th>
+                                        <th>Image</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts{
+
+}

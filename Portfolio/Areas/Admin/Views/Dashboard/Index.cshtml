@@ -1,0 +1,159 @@
+﻿@section Styles
+{
+
+}
+
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fa fa-location-arrow" aria-hidden="true"></i>
+                            Dashboard
+                        </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" style="color:white" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <section class="content">
+                            <div class="container-fluid">
+                                <div class="row">
+
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="small-box bg-teal">
+                                                    <div class="inner">
+                                                        <h3>@ViewBag.EducationCount</h3>
+                                                        <h4>Education Count</h4>
+
+                                                        <p>Dashboard</p>
+                                                    </div>
+                                                    <div class="icon">
+                                                        <i class="fa fa-university"></i>
+                                                    </div>
+                                                    <a asp-controller="Education" asp-action="Education" class="small-box-footer">Show<i class="fas fa-arrow-circle-right"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="small-box bg-olive">
+                                                    <div class="inner">
+                                                        <h3>@ViewBag.ExperienceCount</h3>
+                                                        <h4>Experience Count</h4>
+
+                                                        <p>Dashboard</p>
+                                                    </div>
+                                                    <div class="icon">
+                                                        <i class="fa fa-lightbulb"></i>
+                                                    </div>
+                                                    <a asp-controller="Experience" asp-action="Experience" class="small-box-footer">Show<i class="fas fa-arrow-circle-right"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="small-box bg-warning">
+                                                    <div class="inner">
+                                                        <h3>@ViewBag.ServiceCount</h3>
+                                                        <h4>Service Count</h4>
+
+                                                        <p>Dashboard</p>
+                                                    </div>
+                                                    <div class="icon">
+                                                        <i class="fa fa-gifts"></i>
+                                                    </div>
+                                                    <a asp-controller="Service" asp-action="Service" class="small-box-footer">Show<i class="fas fa-arrow-circle-right"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="small-box bg-success">
+                                                    <div class="inner">
+                                                        <h3>@ViewBag.FieldCount</h3>
+                                                        <h4>Field Count</h4>
+
+                                                        <p>Dashboard</p>
+                                                    </div>
+                                                    <div class="icon">
+                                                        <i class="fa fa-cubes"></i>
+                                                    </div>
+                                                    <a asp-controller="Field" asp-action="Field" class="small-box-footer">Show<i class="fas fa-arrow-circle-right"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="small-box bg-info">
+                                                    <div class="inner">
+                                                        <h3>@ViewBag.ProjectCount</h3>
+                                                        <h4>Project Count</h4>
+
+                                                        <p>Dashboard</p>
+                                                    </div>
+                                                    <div class="icon">
+                                                        <i class="fa fa-list"></i>
+                                                    </div>
+                                                    <a asp-controller="Project" asp-action="Project" class="small-box-footer">Show<i class="fas fa-arrow-circle-right"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="small-box bg-maroon">
+                                                    <div class="inner">
+                                                        <h3>@ViewBag.SkillCount</h3>
+                                                        <h4>Skill Count</h4>
+
+                                                        <p>Dashboard</p>
+                                                    </div>
+                                                    <div class="icon">
+                                                        <i class="fa fa-code"></i>
+                                                    </div>
+                                                    <a asp-controller="Skill" asp-action="Skill" class="small-box-footer">Show<i class="fas fa-arrow-circle-right"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts
+{
+
+}

@@ -1,0 +1,130 @@
+﻿@model Tbabout
+
+@section Styles
+{
+
+}
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fa fa-id-card" aria-hidden="true"></i>
+                            About
+                        </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form method="post" enctype="multipart/form-data" role="form" asp-controller="About" asp-action="Save">
+                            <div class="btn-popup pull-right" style="margin-bottom:30px">
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> About you</label>
+                                            <input asp-for="Id" type="hidden">
+                                            <textarea asp-for="Details" class="form-control" placeholder="enter here ..." rows="5" required=""></textarea>
+                                            <span asp-validation-for="Details" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Job Title</label>
+                                            <input asp-for="JobTitle" class="form-control" placeholder="enter here ..." required="" />
+                                            <span asp-validation-for="JobTitle" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">Job Details</label>
+                                            <textarea asp-for="JobDetails" class="form-control" placeholder="enter here ..." rows="5" required=""></textarea>
+                                            <span asp-validation-for="JobDetails" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Birth Date</label>
+                                            <input asp-for="BirthDate" class="form-control" placeholder="enter here ..." type="date" required="">
+                                            <span asp-validation-for="BirthDate" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Degree</label>
+                                            <input asp-for="Degree" class="form-control" placeholder="enter here ..." type="text" required="">
+                                            <span asp-validation-for="Degree" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0">Freelance Available?</label>
+                                            <input asp-for="Freelance" class="form-control" type="checkbox">
+                                            <span asp-validation-for="Freelance" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Phone</label>
+                                            <input asp-for="Phone" class="form-control" placeholder="enter here ..." type="tel" required="">
+                                            <span asp-validation-for="Phone" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> Email</label>
+                                            <input asp-for="Email" class="form-control" placeholder="enter here ..." type="email" required="">
+                                            <span asp-validation-for="Email" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label pt-0"><span>*</span> City</label>
+                                            <input asp-for="City" class="form-control" placeholder="enter here ..." type="text" required="">
+                                            <span asp-validation-for="City" class="text-danger" style="font-weight:bold"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" style="text-align:center">
+                                    <div class="col-sm-12">
+                                        <input type="submit" id="btnAdd" value="Edit" class="btn myBtn" style="background-color: #00539C; color: white" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts{
+
+}

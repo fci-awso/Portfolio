@@ -1,0 +1,81 @@
+﻿@model ClsProjectDetailsVM
+
+
+<main id="main">
+
+    <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>Project Details</h2>
+                <ol>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li>Project Details</li>
+                </ol>
+            </div>
+
+        </div>
+    </section>
+
+    @if (Model.Project != null)
+    {
+        <section id="portfolio-details" class="portfolio-details">
+            <div class="container">
+
+                <div class="row gy-4">
+
+                    <div class="col-lg-8">
+                        <div class="portfolio-details-slider swiper">
+                            <div class="swiper-wrapper align-items-center">
+
+                                @foreach (var image in Model.ProjectImages)
+                                {
+                                    <div class="swiper-slide">
+
+                                        @if (!System.IO.File.Exists(@"wwwroot\Uploads\Projects\" + image.ProjectImage))
+                                        {
+                                            <img src="@string.Format("/Admin/dist/img/{0}","project.png")" alt="">
+                                        }
+                                        else
+                                        {
+                                            <img src="@string.Format("/Uploads/Projects/{0}",image.ProjectImage)" alt="">
+                                        }
+                                    </div>
+                                }
+
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="portfolio-info">
+                            <h3>Project information</h3>
+                            <ul>
+                                <li><strong>Field</strong>: @Model.Project.Field.FieldName</li>
+                                <li><strong>Project Start-Date</strong>: @Model.Project.ProjectStartDate.ToString("dd MMMM, yyyy")</li>
+                                @if (Model.Project.ProjectPresent)
+                                {
+                                    <li><strong>Project End-Date</strong>: Still working</li>
+                                }
+                                else
+                                {
+                                    <li><strong>Project End-Date</strong>: @Convert.ToDateTime(Model.Project.ProjectEndDate).ToString("dd MMMM, yyyy")</li>
+                                }
+                            </ul>
+                        </div>
+                        <div class="portfolio-description">
+                            <h2>@Model.Project.ProjectTitle</h2>
+                            
+                        </div>
+                    </div>
+
+                </div>
+
+                <pre style="font-family:Arial;font-size:20px">@Model.Project.ProjectDescription</pre>
+
+            </div>
+        </section>
+    }
+
+</main>
